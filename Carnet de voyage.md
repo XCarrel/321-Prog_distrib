@@ -283,7 +283,7 @@ Durant le temps de travail projet, j'ai donné un retour direct à tous sauf Dam
 
 Nous allons commencer par valider l'implémentation proposée du Service SERV-Log en traitant la [Pull Request](https://github.com/ETML-INF/UMDD/pull/5).
 
-Nous allons ensuite lancer les activités de mise en place de la coopérative. Cela commence par un moment de type "Daily Scrum" : chacun doit avoir une issue dans la colonne `In progress` du [projet UMDD](https://github.com/orgs/ETML-INF/projects/27).
+Nous allons ensuite lancer les activités UMDD de mise en place de la coopérative. Cela commence par un moment de type "Daily Scrum" : chacun doit avoir une issue dans la colonne `In progress` du [projet UMDD](https://github.com/orgs/ETML-INF/projects/27).
 
 Nous ferons le checkpoint avant la pause, à 9h20.
 
@@ -291,6 +291,12 @@ Après la pause, nous verrons le corrigé du checkpoint et nous continuerons les
 
 DoD:
 
-- [ ]
+- [ ] Contrat BP OK
+- [ ] Contrat Spécialité OK
+- [ ] Contrat Commande OK
+- [ ] SERV-coop tourne sur un poste
+- [ ] Au moins une BP s'enregistre
+- [ ] Au moins une BP enregistre sont changement d'état ouvert/fermé
+- [ ] On voit au moins une BP ouvrir/fermer dans la birdview
 
 La dernière demi-heure (dès 10h50) sera consacrée à la théorie des transactions.
