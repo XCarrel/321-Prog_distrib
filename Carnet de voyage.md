@@ -287,21 +287,10 @@ Nous allons ensuite lancer les activités de mise en place de la coopérative. C
 
 Nous ferons le checkpoint avant la pause, à 9h20.
 
-Après la pause, nous verrons le corrigé du checkpoint et continuerons les activités UMDD.
+Après la pause, nous verrons le corrigé du checkpoint et nous continuerons les activités UMDD.
 
 DoD:
 
-- [ ]
-- [ ]
-- [ ]
-- [ ]
-- [ ]
-- [ ]
-- [ ]
-- [ ]
-- [ ]
-- [ ]
-- [ ]
 - [ ]
 
 La dernière demi-heure (dès 10h50) sera consacrée à la théorie des transactions.
