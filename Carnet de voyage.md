@@ -212,6 +212,7 @@ Nous avons discuté de l'architecture de log et nous avons convenu de ceci:
 ![](./supports/assets/LogService.png)
 
 Les logs seront consultés par chacun en ligne de commande (`ssh`) avec:
+
 - `tail -f file.log` pour le défilement en temps réel
 - `grep` pour des recherches locales
 - `scp` pour rapatrier des fichiers pour analyse forensique. (`ftp`/`sftp` ont été évoqués, mais nous ne le ferons probablement pas car cela demande l'installation d'un serveur FTP)
@@ -220,20 +221,20 @@ Nous y avons travaillé jusqu'à la pause.
 
 Ensuite, nous avons fait le Checkpoint #3 (Microservices). Il y avait un petit bug avec une réponse à double dans un QCM, mais cela n'a pas empêché un résultat global positif:
 
-| **Max pts** |   28 |   15 |       14 |
-| ----------- | ---: | ---: | -------: |
-| Albert      |   23 |    4 |       12 |
-| Damien C    |   14 |   10 |       10 |
-| Damien R    |   22 | 12,5 |       10 |
-| Erdem       |   17 |    6 |       10 |
-| Gianmarco   |   19 |   11 |       12 |
-| Gillian     |   22 |   11 |        8 |
-| Kiril       |   25 |   14 | (absent) |
-| Sacha       |   25 | 11,5 |        9 |
-| Snehan      |   22 |    9 | (absent) |
-| Théophile   |   24 |    7 |        9 |
-| Tony        |   25 |   15 |       11 |
-| Zidane      |   22 | 13,5 |        5 |
+| **Max pts** |  28 |   15 |       14 |
+| ----------- | --: | ---: | -------: |
+| Albert      |  23 |    4 |       12 |
+| Damien C    |  14 |   10 |       10 |
+| Damien R    |  22 | 12,5 |       10 |
+| Erdem       |  17 |    6 |       10 |
+| Gianmarco   |  19 |   11 |       12 |
+| Gillian     |  22 |   11 |        8 |
+| Kiril       |  25 |   14 | (absent) |
+| Sacha       |  25 | 11,5 |        9 |
+| Snehan      |  22 |    9 | (absent) |
+| Théophile   |  24 |    7 |        9 |
+| Tony        |  25 |   15 |       11 |
+| Zidane      |  22 | 13,5 |        5 |
 
 Nous avons ensuite discuté de l'[idempotence](./supports/idempotence.md).
 
@@ -250,17 +251,19 @@ J'ai expliqué le principe d'évaluation de ce module plus en détail :
 Damien R a créé un premier jet pour le service de log.
 
 On peut considérer que toutes les BP:
+
 1. Sont maintenant calées sur `SERV-Time` avec des messages conformes à notre spec
 2. Ont leurs horaires (format propriétaire)
 3. Ouvrent et ferment en fonction de l'heure commune
 
-Certaines (Sacha par exemple) ont diffusé des logs d'événement d'ouverture/fermeture qui ont été capturés par `SERV-Log`. 
+Certaines (Sacha par exemple) ont diffusé des logs d'événement d'ouverture/fermeture qui ont été capturés par `SERV-Log`.
 
 ### Mercredi 25 novembre
 
 Nous avons pris un peu de temps pour nous mettre à niveau
 
 DoD:
+
 - [x] Explications sur le hosting de SERV-Time: [ici](https://github.com/ETML-INF/UMDD/blob/develop/doc/deployments/SERV-Time.md)
 - [x] Le serveur de backup reste disponible sur l'infra d'Albert. (Interface de contrôle [ici](https://mqtt.blue.xlan.ch/))
 - [x] Je change l'heure sur l'interface de contrôle, tout le monde "suit"
@@ -271,3 +274,34 @@ Nous avons validé la DoD.
 
 Durant le temps de travail projet, j'ai donné un retour direct à tous sauf Damien R, Sacha, Snehan et Zidane.
 (Dim 29.11: j'ai fait un retour écrit dans Marketplace/Github aux 4)
+
+### Lundi 30 novembre
+
+> Evaluation: Checkpoint idempotence (et autres questions de récapitulation)
+> Théorie: Les transactions
+> Pratique: Adoption du service SERV-Log et mise en place de la coopérative
+
+Nous allons commencer par valider l'implémentation proposée du Service SERV-Log en traitant la [Pull Request](https://github.com/ETML-INF/UMDD/pull/5).
+
+Nous allons ensuite lancer les activités de mise en place de la coopérative. Cela commence par un moment de type "Daily Scrum" : chacun doit avoir une issue dans la colonne `In progress` du [projet UMDD](https://github.com/orgs/ETML-INF/projects/27).
+
+Nous ferons le checkpoint avant la pause, à 9h20.
+
+Après la pause, nous verrons le corrigé du checkpoint et continuerons les activités UMDD.
+
+DoD:
+
+- [ ]
+- [ ]
+- [ ]
+- [ ]
+- [ ]
+- [ ]
+- [ ]
+- [ ]
+- [ ]
+- [ ]
+- [ ]
+- [ ]
+
+La dernière demi-heure (dès 10h50) sera consacrée à la théorie des transactions.

@@ -11,86 +11,145 @@ Une unité logique de travail composée d'une ou plusieurs opérations, selon le
 
 1. **Atomicité** : tout réussit ou tout échoue, jamais de résultat partiel.
 2. **Cohérence** : l'état du système reste valide avant et après.
-3. **Isolation** : les modifications ne sont pas visibles par d'autres transactions avant validation (*commit*).
+3. **Isolation** : les modifications ne sont pas visibles par d'autres transactions avant validation (_commit_).
 4. **Durabilité** : une fois validée, l'effet est permanent, même en cas de panne.
 
-En architecture distribuée, plusieurs systèmes sont impliqués : c'est déjà difficile entre deux interlocuteurs (un client et un broker), et plus encore entre plusieurs microservices.
+En architecture distribuée, plusieurs systèmes sont impliqués : c'est déjà difficile entre deux interlocuteurs (un client et un broker), et plus encore entre plusieurs microservices. On est dans un cas dit de **Transactions distribuées**.
 
-## Transactions distribuées
+Pour les traiter, il va falloir mettre en place des mécanismes qui garantissent la consistance des données.
 
-![dt.jpg](assets/dt.jpg)
+Il y a deux options : le **Two-Phase Commit (2PC)** et les **Saga**
 
-Exemple de commande : (1) le client passe commande, (2) le stock est mis à jour, (3) le paiement est validé. Si une sous-opération échoue, toutes les autres doivent être annulées (*rollback*).
+## Two-Phase Commit (2PC)
 
-Il faut un **coordinateur**, souvent selon le **Two-Phase Commit (2PC)** : tous les participants confirment qu'ils *peuvent* valider, puis le coordinateur ordonne la validation.
+Le 2PC sert à obtenir une transaction distribuée **ACID** : plusieurs systèmes valident **tous** (_commit_) ou **aucun** (_abort_). Il fait intervenir deux rôles :
 
-![2PC.jpg](assets/2PC.jpg)
+- un **coordinateur**, qui pilote la transaction et prend la décision ;
+- des **participants**, qui gèrent chacun leurs propres données (une base de stock, une base de comptes…).
 
-Inconvénients : **complexité** (blocages possibles), **latence** (échanges entre systèmes), **faible résilience** (si le coordinateur tombe, la transaction reste bloquée). Approprié quand la cohérence forte est indispensable.
+### Les deux phases
 
-### Exemple en trois étapes avec MQTT
+**Phase 1 : vote (_prepare_).** Le coordinateur demande à chaque participant s'il peut valider. Chaque participant **fait le travail sans le rendre définitif** :
 
-Création d'une commande (scénario optimiste) : commande (`orders/create`), réservation du stock (`stock/reserve`), paiement (`payment/charge`). Si une étape échoue, les précédentes doivent être compensées.
+- il vérifie ses règles (solde suffisant, place en stock…) ;
+- il **verrouille** les données concernées ;
+- il écrit `PREPARED` dans son **journal** (sur disque) ;
+- il répond **OUI** (prêt) ou **NON**.
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant Broker
-    participant Commande
-    participant Stock
-    participant Paiement
-    Client ->> Broker: Publish (orders/create)
-    Broker ->> Commande: Deliver (orders/create)
-    Commande ->> Broker: Publish (stock/reserve)
-    Broker ->> Stock: Deliver (stock/reserve)
-    Stock ->> Broker: Publish (stock/reserve/confirmed)
-    Broker ->> Commande: Deliver (stock/reserve/confirmed)
-    Commande ->> Broker: Publish (payment/charge)
-    Broker ->> Paiement: Deliver (payment/charge)
-    Paiement ->> Broker: Publish (payment/confirmed)
-    Broker ->> Commande: Deliver (payment/confirmed)
-    Broker ->> Stock: Deliver (payment/confirmed)
-    Stock ->> Broker: Publish (stock/adjusted)
+En répondant OUI, le participant **promet** de pouvoir valider quoi qu'il arrive, même après un crash. Il ne peut plus changer d'avis tout seul.
+
+**Phase 2 : décision (_commit_ / _abort_).** Le coordinateur écrit sa décision dans **son** journal, puis l'envoie à tous :
+
+- tous ont dit OUI → **COMMIT** ;
+- au moins un NON, ou un participant qui ne répond pas avant le délai → **ABORT**.
+
+Les participants appliquent la décision, libèrent leurs verrous et répondent **ACK**.
+
+```
+Coordinateur          Stock               Banque
+     |--- PREPARE ------>|                   |
+     |--- PREPARE -------------------------->|
+     |<-- OUI -----------|                   |
+     |<-- OUI -------------------------------|
+  [journal: COMMIT]
+     |--- COMMIT ------->|                   |
+     |--- COMMIT --------------------------->|
+     |<-- ACK -----------|                   |
+     |<-- ACK -------------------------------|
 ```
 
-## Transactions compensatoires (Sagas)
+Avec Alice : la Coopérative garde les croissants **en consigne**. Le stock prépare « +10 croissants », la banque prépare « −20 CHF Coop, +20 CHF Alice ». Si les deux disent OUI, les deux changements sont validés ensemble ; sinon on rend les croissants à Alice. Le cas « Alice payée mais stock pas à jour » ne peut pas se produire.
 
-Plutôt qu'une transaction ACID complexe, on utilise des **sagas** (le terme désigne une transaction « longue ») : chaque étape peut être **compensée** par une action inverse en cas d'échec.
+### Et si quelqu'un tombe en panne ?
 
-Exemple : (1) créer la commande, (2) sortir du stock, (3) débiter le client. Si l'étape 3 échoue, on **compense** : remettre dans le stock, supprimer la commande.
+| Panne                                            | Conséquence                                                                                                                                                       |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Un participant crashe **avant** d'avoir voté     | Le coordinateur ne reçoit pas de réponse : délai dépassé → ABORT                                                                                                  |
+| Un participant crashe **après** avoir voté OUI   | La décision tient. Au redémarrage, il trouve `PREPARED` dans son journal (transaction **en doute**), remet ses verrous et **demande la décision** au coordinateur |
+| Le coordinateur crashe **entre les deux phases** | Les participants qui ont voté OUI restent **bloqués** avec leurs verrous jusqu'à son retour                                                                       |
 
-| | Avantages | Inconvénients |
-|---|---|---|
-| **Sagas** | résilience (pas de coordinateur central), scalabilité (chaque service gère ses compensations), plus simple à implémenter | chaque étape doit définir sa compensation ; les **états intermédiaires sont visibles** avant la fin |
+Ce dernier cas fait du 2PC un protocole **bloquant**.
 
-Bien adaptées aux microservices et à MQTT : chaque service publie des messages pour confirmer ou annuler une étape.
+### Comment le 2PC obtient l'ACID
 
-## Rôle de l'idempotence
+| Propriété  | Mécanisme                                                                                    |
+| ---------- | -------------------------------------------------------------------------------------------- |
+| Atomicité  | Le vote unanime et la décision unique du coordinateur                                        |
+| Cohérence  | Chaque participant vérifie ses règles en phase 1 et vote NON si elles ne sont pas respectées |
+| Isolation  | Les verrous sont gardés jusqu'à la décision : personne ne voit d'état intermédiaire          |
+| Durabilité | Les journaux (`PREPARED`, décision) survivent aux crashs                                     |
 
-En cas de retransmission ou de reprise après échec, chaque étape doit pouvoir être **répétée sans effet indésirable**. Si une requête de débit est envoyée deux fois, le service de paiement doit reconnaître qu'il s'agit de la même transaction et éviter un double débit.
+### Limites
 
-- **Identifiants uniques** : chaque étape porte un identifiant, qui permet de détecter et d'ignorer les doublons.
-- **Stockage des états** : les services enregistrent les transactions déjà traitées.
+- **Lent** : plusieurs allers-retours réseau, et des verrous gardés pendant tout ce temps.
+- **Bloquant** : la panne du coordinateur paralyse les participants.
+- **Exige la confiance** (fallacy 6) : chaque participant accepte de garder ses données verrouillées en attendant la décision d'un autre. Une banque n'acceptera jamais ça pour une coopérative qu'elle ne contrôle pas.
 
-Le cas le plus vicieux : le service a exécuté l'opération puis plante **avant de répondre**. L'appelant ne sait pas si elle a eu lieu. La seule réponse sûre : **renvoyer la même requête avec le même identifiant** (le service idempotent retourne le résultat de la première exécution). Voir [D06](../activites/drills/D06-transaction.md).
+Le 2PC s'utilise donc surtout **à l'intérieur d'une même organisation** (plusieurs bases de données d'une même entreprise), rarement entre services indépendants.
 
-## Comparaison des modèles
+<details>
+<summary>Un participant a voté OUI, puis il reçoit une requête d'un autre client qui veut lire le compte d'Alice. Que se passe-t-il ?</summary>
+La lecture attend : le compte est verrouillé tant que la décision n'est pas connue. C'est l'isolation, mais c'est aussi pour ça que le 2PC ralentit tout le système quand une transaction dure.
+</details>
 
-| Modèle | Principe | Convient à |
-|---|---|---|
-| Centralisé (ACID) | une transaction globale, un *transaction manager* | systèmes monolithiques ou peu distribués |
-| Distribué (2PC) | coordination par un protocole commun | cohérence forte nécessaire |
-| Saga | étapes indépendantes + compensations | microservices, systèmes asynchrones |
+## Saga
 
-## Recommandations
+Une saga remplace la grande transaction distribuée par une **suite de transactions locales**. Chaque service valide **sa** partie tout de suite, dans sa propre base. Si une étape échoue, on exécute des **compensations** qui annulent les étapes déjà faites.
 
-1. **Chaque étape idempotente**, identifiée par un identifiant unique.
-2. **Privilégier les sagas** dans les architectures distribuées modernes : compromis entre simplicité et cohérence.
-3. **Suivre les états intermédiaires** (journal ou base de données) : une transaction `en cours`, `payée` ou `annulée` doit être visible.
-4. **Outils** : *Outbox pattern* (garantir la livraison des messages en cas de panne), middleware transactionnel (encapsule la transaction et gère les échecs).
+| Étape | Action                                 | Compensation                                          |
+| ----- | -------------------------------------- | ----------------------------------------------------- |
+| 1     | Réserver 10 croissants dans le stock   | Libérer la réservation, rendre les croissants à Alice |
+| 2     | Payer Alice 20 CHF                     | Rembourser : transférer 20 CHF d'Alice à la Coop      |
+| 3     | Confirmer les croissants dans le stock | (dernière étape : rien à compenser)                   |
 
-En combinant **idempotence** et **transactions compensatoires**, on conçoit des systèmes distribués robustes qui garantissent cohérence et résilience face aux défaillances.
+Si l'étape 2 échoue (« fonds insuffisants »), on exécute la compensation de l'étape 1. Les compensations s'exécutent **dans l'ordre inverse** des étapes.
+
+Une compensation n'est **pas** un retour en arrière : c'est une **nouvelle opération métier** qui corrige l'effet de la précédente. Le premier virement a bien eu lieu, et il reste dans l'historique du compte.
+
+### Deux façons d'organiser une saga
+
+- **Orchestration** : un service central (l'orchestrateur, ici la Coopérative) appelle chaque étape et décide des compensations. Plus simple à suivre et à déboguer.
+- **Chorégraphie** : pas de chef. Chaque service réagit aux événements des autres (par exemple sur un broker MQTT : `stock/reserve` → la banque paie → `banque/paye` → le stock confirme). Plus découplé, mais le déroulement est plus difficile à suivre.
+
+### Rôle de l'idempotence
+
+Le pire cas d'une saga n'est pas l'échec, c'est le **résultat inconnu** : la Coop envoie l'ordre de paiement, la banque l'exécute puis plante avant de répondre. La Coop ne sait pas si Alice a été payée.
+
+La seule issue sûre est de **renvoyer le même ordre**, et ça ne marche que si l'étape est **[idempotente](idempotence.md)** :
+
+- chaque saga a un **identifiant** (`t1`), repris dans chaque message (`transfer(id=t1)`) ;
+- la banque mémorise les identifiants déjà traités et ne paie pas deux fois ;
+- l'orchestrateur garde l'**état** de la saga (`en cours`, `payée`, `annulée`) dans son journal, pour reprendre là où il en était après un crash.
+
+Les compensations aussi doivent être idempotentes : elles peuvent être renvoyées, elles aussi.
+
+### Ce qu'on perd par rapport à l'ACID
+
+| Propriété  | Dans une saga                                                                                                  |
+| ---------- | -------------------------------------------------------------------------------------------------------------- |
+| Atomicité  | Seulement **à terme** : grâce aux compensations, tout finit par être fait ou défait                            |
+| Cohérence  | **À terme** (_eventual consistency_)                                                                           |
+| Isolation  | **Aucune** : entre deux étapes, les autres voient l'état intermédiaire (stock réservé, Alice pas encore payée) |
+| Durabilité | Oui, chaque transaction locale est durable                                                                     |
+
+En échange, la saga ne bloque personne et chaque service reste maître de ses données. C'est la solution habituelle **entre services indépendants** (fallacy 6).
+
+### 2PC ou saga ?
+
+|                                                   | 2PC                     | Saga                                        |
+| ------------------------------------------------- | ----------------------- | ------------------------------------------- |
+| Garantie                                          | ACID                    | Cohérence à terme                           |
+| États intermédiaires visibles                     | non                     | oui                                         |
+| Verrous longs                                     | oui                     | non                                         |
+| Panne du coordinateur                             | bloque les participants | l'orchestrateur reprend grâce à son journal |
+| Services indépendants (plusieurs administrateurs) | difficile               | adapté                                      |
+| Effort de conception                              | protocole standard      | il faut écrire chaque compensation          |
+
+<details>
+<summary>Pourquoi ne peut-on pas toujours écrire une compensation ?</summary>
+Certaines actions ne se défont pas : un e-mail envoyé, des croissants mangés, un colis livré. Pour ces étapes, on les place <b>en dernier</b> dans la saga, une fois que toutes les étapes qui peuvent échouer ont réussi.
+</details>
 
 ## Pour s'exercer
 
-- Drill : [D06](../activites/drills/D06-transaction.md) · Activité : [Transat](../activites/transat/README.md)
+- Drill : [D06b](../activites/drills/D06b-transaction.md)
