@@ -258,12 +258,16 @@ Certaines (Sacha par exemple) ont diffusé des logs d'événement d'ouverture/fe
 
 ### Mercredi 25 novembre
 
-Nous allons prendre un peu de temps pour nous mettre à niveau
+Nous avons pris un peu de temps pour nous mettre à niveau
 
-- [ ] Explications sur le hosting de SERV-Time: [ici](https://github.com/ETML-INF/UMDD/blob/develop/doc/deployments/SERV-Time.md)
-- [ ] Le serveur de backup reste disponible sur l'infra d'Albert. (Interface de contrôle [ici](https://mqtt.blue.xlan.ch/))
-- [ ] Je change l'heure sur l'interface de contrôle, tout le monde "suit"
-- [ ] Explications sur le hosting de SERV-Log: [ici](https://github.com/ETML-INF/UMDD/blob/develop/doc/deployments/SERV-Log.md)
-- [ ] J'accélère le temps, les messages de log d'ouverture/fermeture défilent
+DoD:
+- [x] Explications sur le hosting de SERV-Time: [ici](https://github.com/ETML-INF/UMDD/blob/develop/doc/deployments/SERV-Time.md)
+- [x] Le serveur de backup reste disponible sur l'infra d'Albert. (Interface de contrôle [ici](https://mqtt.blue.xlan.ch/))
+- [x] Je change l'heure sur l'interface de contrôle, tout le monde "suit"
+- [x] Explications sur le hosting de SERV-Log: [ici](https://github.com/ETML-INF/UMDD/blob/develop/doc/deployments/SERV-Log.md)
+- [x] J'accélère le temps, les messages de log d'ouverture/fermeture défilent
 
-Dès qu'on a vu passer un log d'ouverture et un de fermeture de votre BP, vous passez en projet.
+Nous avons validé la DoD.
+
+Durant le temps de travail projet, j'ai donné un retour direct à tous sauf Damien R, Sacha, Snehan et Zidane.
+(Dim 29.11: j'ai fait un retour écrit dans Marketplace/Github aux 4)
