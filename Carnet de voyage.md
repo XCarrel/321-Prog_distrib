@@ -221,20 +221,20 @@ Nous y avons travaillé jusqu'à la pause.
 
 Ensuite, nous avons fait le Checkpoint #3 (Microservices). Il y avait un petit bug avec une réponse à double dans un QCM, mais cela n'a pas empêché un résultat global positif:
 
-| **Max pts** |  28 |   15 |       14 |
-| ----------- | --: | ---: | -------: |
-| Albert      |  23 |    4 |       12 |
-| Damien C    |  14 |   10 |       10 |
-| Damien R    |  22 | 12,5 |       10 |
-| Erdem       |  17 |    6 |       10 |
-| Gianmarco   |  19 |   11 |       12 |
-| Gillian     |  22 |   11 |        8 |
-| Kiril       |  25 |   14 | (absent) |
-| Sacha       |  25 | 11,5 |        9 |
-| Snehan      |  22 |    9 | (absent) |
-| Théophile   |  24 |    7 |        9 |
-| Tony        |  25 |   15 |       11 |
-| Zidane      |  22 | 13,5 |        5 |
+| **Max pts** |   28 |   15 |       14 |
+| ----------- | ---: | ---: | -------: |
+| Albert      |   23 |    4 |       12 |
+| Damien C    |   14 |   10 |       10 |
+| Damien R    |   22 | 12,5 |       10 |
+| Erdem       |   17 |    6 |       10 |
+| Gianmarco   |   19 |   11 |       12 |
+| Gillian     |   22 |   11 |        8 |
+| Kiril       |   25 |   14 | (absent) |
+| Sacha       |   25 | 11,5 |        9 |
+| Snehan      |   22 |    9 | (absent) |
+| Théophile   |   24 |    7 |        9 |
+| Tony        |   25 |   15 |       11 |
+| Zidane      |   22 | 13,5 |        5 |
 
 Nous avons ensuite discuté de l'[idempotence](./supports/idempotence.md).
 
@@ -281,22 +281,32 @@ Durant le temps de travail projet, j'ai donné un retour direct à tous sauf Dam
 > Théorie: Les transactions
 > Pratique: Adoption du service SERV-Log et mise en place de la coopérative
 
-Nous allons commencer par valider l'implémentation proposée du Service SERV-Log en traitant la [Pull Request](https://github.com/ETML-INF/UMDD/pull/5).
+Nous avons validé l'implémentation proposée du Service SERV-Log en traitant la [Pull Request](https://github.com/ETML-INF/UMDD/pull/5).
 
-Nous allons ensuite lancer les activités UMDD de mise en place de la coopérative. Cela commence par un moment de type "Daily Scrum" : chacun doit avoir une issue dans la colonne `In progress` du [projet UMDD](https://github.com/orgs/ETML-INF/projects/27).
+Nous avons prédé à un planification d'activité UMDD, chacun a mis une issue dans la colonne `In progress` du [projet UMDD](https://github.com/orgs/ETML-INF/projects/27).
 
-Nous ferons le checkpoint avant la pause, à 9h20.
+Nous avons fait le checkpoint à 9h20 et nous avons vu le corrigé après la pause.
 
-Après la pause, nous verrons le corrigé du checkpoint et nous continuerons les activités UMDD.
+Objectifs atteints dans les activités UMDD:
+
+- [x] Contrat BP 
+- [x] Contrat Spécialité OK
+- [x] Contrat Commande OK
+
+L'implémentation de la cooperative a débuté (Erdem).
+
+Dans la dernière demi-heure, nous avons vu la [théorie des transactions](./supports/transaction.md). 
+Nous avons défini ACID de manière détaillée et nous avons survolé très rapidement la fin du support.
+
+Nous avons expérimenté les concepts 2PC (two-phase-commit) et Saga au moyen d'un jeu de rôle physique (messages papier)
+
+Il est attendu de chacun qu'il consolide sa compréhension des transactions par du travail individuel.
+
+### Mercredi 2 décembre
 
 DoD:
-
-- [ ] Contrat BP OK
-- [ ] Contrat Spécialité OK
-- [ ] Contrat Commande OK
 - [ ] SERV-coop tourne sur un poste
 - [ ] Au moins une BP s'enregistre
 - [ ] Au moins une BP enregistre sont changement d'état ouvert/fermé
 - [ ] On voit au moins une BP ouvrir/fermer dans la birdview
 
-La dernière demi-heure (dès 10h50) sera consacrée à la théorie des transactions.
