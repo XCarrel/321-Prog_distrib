@@ -221,20 +221,20 @@ Nous y avons travaillé jusqu'à la pause.
 
 Ensuite, nous avons fait le Checkpoint #3 (Microservices). Il y avait un petit bug avec une réponse à double dans un QCM, mais cela n'a pas empêché un résultat global positif:
 
-| **Max pts** |   28 |   15 |       14 |
-| ----------- | ---: | ---: | -------: |
-| Albert      |   23 |    4 |       12 |
-| Damien C    |   14 |   10 |       10 |
-| Damien R    |   22 | 12,5 |       10 |
-| Erdem       |   17 |    6 |       10 |
-| Gianmarco   |   19 |   11 |       12 |
-| Gillian     |   22 |   11 |        8 |
-| Kiril       |   25 |   14 | (absent) |
-| Sacha       |   25 | 11,5 |        9 |
-| Snehan      |   22 |    9 | (absent) |
-| Théophile   |   24 |    7 |        9 |
-| Tony        |   25 |   15 |       11 |
-| Zidane      |   22 | 13,5 |        5 |
+| **Max pts** |  28 |   15 |       14 |
+| ----------- | --: | ---: | -------: |
+| Albert      |  23 |    4 |       12 |
+| Damien C    |  14 |   10 |       10 |
+| Damien R    |  22 | 12,5 |       10 |
+| Erdem       |  17 |    6 |       10 |
+| Gianmarco   |  19 |   11 |       12 |
+| Gillian     |  22 |   11 |        8 |
+| Kiril       |  25 |   14 | (absent) |
+| Sacha       |  25 | 11,5 |        9 |
+| Snehan      |  22 |    9 | (absent) |
+| Théophile   |  24 |    7 |        9 |
+| Tony        |  25 |   15 |       11 |
+| Zidane      |  22 | 13,5 |        5 |
 
 Nous avons ensuite discuté de l'[idempotence](./supports/idempotence.md).
 
@@ -289,13 +289,13 @@ Nous avons fait le checkpoint à 9h20 et nous avons vu le corrigé après la pau
 
 Objectifs atteints dans les activités UMDD:
 
-- [x] Contrat BP 
+- [x] Contrat BP
 - [x] Contrat Spécialité OK
 - [x] Contrat Commande OK
 
 L'implémentation de la cooperative a débuté (Erdem).
 
-Dans la dernière demi-heure, nous avons vu la [théorie des transactions](./supports/transaction.md). 
+Dans la dernière demi-heure, nous avons vu la [théorie des transactions](./supports/transaction.md).
 Nous avons défini ACID de manière détaillée et nous avons survolé très rapidement la fin du support.
 
 Nous avons expérimenté les concepts 2PC (two-phase-commit) et Saga au moyen d'un jeu de rôle physique (messages papier)
@@ -304,9 +304,13 @@ Il est attendu de chacun qu'il consolide sa compréhension des transactions par 
 
 ### Mercredi 2 décembre
 
-DoD:
-- [ ] SERV-coop tourne sur un poste
-- [ ] Au moins une BP s'enregistre
-- [ ] Au moins une BP enregistre sont changement d'état ouvert/fermé
-- [ ] On voit au moins une BP ouvrir/fermer dans la birdview
+DoD UMDD:
 
+- [x] SERV-coop tourne sur l'infra métier
+- [ ] Toutes les BP sont affichées dans l'UI
+
+Quand votre BP est présente, vous passez en projet.
+
+Tous les players peuvent être réalisés sur la base des US actuelles, même si vous n'avez pas encore pris en compte la totalité de mes commentaires.
+
+Les US de la partie connectée (partie C du cahier des charges) devront par contre être nickel-chrome !
