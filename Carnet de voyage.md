@@ -221,20 +221,20 @@ Nous y avons travaillé jusqu'à la pause.
 
 Ensuite, nous avons fait le Checkpoint #3 (Microservices). Il y avait un petit bug avec une réponse à double dans un QCM, mais cela n'a pas empêché un résultat global positif:
 
-| **Max pts** |  28 |   15 |       14 |
-| ----------- | --: | ---: | -------: |
-| Albert      |  23 |    4 |       12 |
-| Damien C    |  14 |   10 |       10 |
-| Damien R    |  22 | 12,5 |       10 |
-| Erdem       |  17 |    6 |       10 |
-| Gianmarco   |  19 |   11 |       12 |
-| Gillian     |  22 |   11 |        8 |
-| Kiril       |  25 |   14 | (absent) |
-| Sacha       |  25 | 11,5 |        9 |
-| Snehan      |  22 |    9 | (absent) |
-| Théophile   |  24 |    7 |        9 |
-| Tony        |  25 |   15 |       11 |
-| Zidane      |  22 | 13,5 |        5 |
+| **Max pts** |   28 |   15 |       14 |
+| ----------- | ---: | ---: | -------: |
+| Albert      |   23 |    4 |       12 |
+| Damien C    |   14 |   10 |       10 |
+| Damien R    |   22 | 12,5 |       10 |
+| Erdem       |   17 |    6 |       10 |
+| Gianmarco   |   19 |   11 |       12 |
+| Gillian     |   22 |   11 |        8 |
+| Kiril       |   25 |   14 | (absent) |
+| Sacha       |   25 | 11,5 |        9 |
+| Snehan      |   22 |    9 | (absent) |
+| Théophile   |   24 |    7 |        9 |
+| Tony        |   25 |   15 |       11 |
+| Zidane      |   22 | 13,5 |        5 |
 
 Nous avons ensuite discuté de l'[idempotence](./supports/idempotence.md).
 
@@ -283,9 +283,24 @@ Durant le temps de travail projet, j'ai donné un retour direct à tous sauf Dam
 
 Nous avons validé l'implémentation proposée du Service SERV-Log en traitant la [Pull Request](https://github.com/ETML-INF/UMDD/pull/5).
 
-Nous avons prédé à un planification d'activité UMDD, chacun a mis une issue dans la colonne `In progress` du [projet UMDD](https://github.com/orgs/ETML-INF/projects/27).
+Nous avons procédé à un planification d'activité UMDD, chacun a mis une issue dans la colonne `In progress` du [projet UMDD](https://github.com/orgs/ETML-INF/projects/27).
 
 Nous avons fait le checkpoint à 9h20 et nous avons vu le corrigé après la pause.
+
+| **Max pts** |   28 |   15 |       14 |            24 |
+| ----------- | ---: | ---: | -------: | ------------: |
+| Albert      |   23 |    4 |       12 |      (absent) |
+| Damien C    |   14 |   10 |       10 |            13 |
+| Damien R    |   22 | 12,5 |       10 |            17 |
+| Erdem       |   17 |    6 |       10 |             9 |
+| Gianmarco   |   19 |   11 |       12 |            10 |
+| Gillian     |   22 |   11 |        8 | (rattrapable) |
+| Kiril       |   25 |   14 | (absent) |            19 |
+| Sacha       |   25 | 11,5 |        9 |            12 |
+| Snehan      |   22 |    9 | (absent) |            13 |
+| Théophile   |   24 |    7 |        9 | (rattrapable) |
+| Tony        |   25 |   15 |       11 |            20 |
+| Zidane      |   22 | 13,5 |        5 |            11 |
 
 Objectifs atteints dans les activités UMDD:
 
