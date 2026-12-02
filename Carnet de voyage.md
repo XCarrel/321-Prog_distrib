@@ -322,10 +322,21 @@ Il est attendu de chacun qu'il consolide sa compréhension des transactions par 
 DoD UMDD:
 
 - [x] SERV-coop tourne sur l'infra métier
-- [ ] Toutes les BP sont affichées dans l'UI
+- [x] Toutes les BP sont affichées dans l'UI
 
-Quand votre BP est présente, vous passez en projet.
+On a toutes les BP qui peuvent s'enregistrer (sauf Tony absent, mais qui va vite nous rattrapper).
 
-Tous les players peuvent être réalisés sur la base des US actuelles, même si vous n'avez pas encore pris en compte la totalité de mes commentaires.
+Communication:
+- Tous les players peuvent être réalisés sur la base des US actuelles, même si vous n'avez pas encore pris en compte la totalité de mes commentaires.
+- Les US de la partie connectée (partie C du cahier des charges) devront par contre être nickel-chrome !
 
-Les US de la partie connectée (partie C du cahier des charges) devront par contre être nickel-chrome !
+J'ai fait le tour de tous les jdt, bilan moyen:
+- Quatre 👍 
+- Quatre ok avec améliorations attendues
+- Quatre jokers 🔥
+
+J'ai fait le tour du code pour valider ma capacité à l'exécuter sur mon PC. Quelaues problèmes constatés et notifiés individuellement.
+
+### Lundi 7 décembre
+
+(thématique sécurité)
