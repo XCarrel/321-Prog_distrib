@@ -378,20 +378,20 @@ Suite à cette lecture, nous allons mettre un mécanisme cryptographique en œuv
 
 Nous allons le faire ensemble selon la démarche qui sera appliqué pour l'évaluation finale du module.
 
-Technical Story
+#### Technical Story
 
 > En tant qu'architecte de l'infrastructure de communication de Dousville
 > Je veux qu'un concept cryptographique basé sur des clé asymmétriques soit mis en oeuvre
 > Afin d'assurer un minimum de sécurité
 
-DoD:
+#### DoD:
 
 - [ ] Chaque acteur possède une paire de clés privée/publique
 - [ ] La clé publique de chaque acteur est à la disposition de tous à la coopérative.
 - [ ] Le contenu de chaque enveloppe circulant sur notre système de communication est signé par son émetteur. (une seule exception est tolérée)
 - [ ] Le contenu d'une enveloppe n'est traité par le destinataire que s'il a pu valider la signature
 
-Questions:
+#### Questions:
 
 <details><summary>Pour quelle raison doit-on accepter une exception l'exigence de signature ?</summary>
 Il faut prévoir un mécanisme pour accepter de nouveau acteurs. Cela ne peut pas se faire sans un premier message qui fait la demande d'enregistrement de la clé publique.</details>
@@ -403,7 +403,7 @@ Tous</details>
 Il n'y a que l'enveloppe qui va devoir transporter la signature. Tous les autres contrats restent inchangés.
 </details>
 
-Actions:
+#### Actions:
 
 Le plan d'intervention se présente ainsi:
 
@@ -428,7 +428,7 @@ Le plan d'intervention se présente ainsi:
 <details><summary>Etape C</summary>
   <details><summary>Modifier chaque BP</summary>
 
-- Récupèrer l'annuaire complet auprès de la coopérative
+- Récupérer l'annuaire complet auprès de la coopérative
 - À la réception d'un message, valider sont contenu grâce à la clé publique
 - Préparer un nouveau message dans une enveloppe V2
 - Signer le contenu de l'enveloppe avant d'envoyer le message
@@ -440,13 +440,13 @@ Le plan d'intervention se présente ainsi:
   <details><summary>Modifier SERV-Log</summary>
 
 - S'enregistrer auprès de la coopérative
-- Récupèrer l'annuaire complet auprès de la coopérative
+- Récupérer l'annuaire complet auprès de la coopérative
 - À chaque réception de messages, vérifier la signature
   - Tous les log sont enregistrés
   - Ceux dont la signature n'a pas pu être vérifiée portent la marque "uncertified origin"
 
+    </details>
   </details>
-</details>
 
 <details><summary>Etape E</summary>
   <details><summary>Modifier SERV-Coop</summary>
@@ -459,3 +459,7 @@ Le plan d'intervention se présente ainsi:
 
   </details>
 </details>
+
+### Mercredi 9 décembre
+
+Debrief
