@@ -416,7 +416,7 @@ Le plan d'intervention se présente ainsi:
   </details>
 </details>
 
-<details><summary>Etape A</summary>
+<details><summary>Etape B</summary>
   <details><summary>Modifier SERV-Time</summary>
 
 - S'enregistrer auprès de la coopérative
@@ -425,31 +425,37 @@ Le plan d'intervention se présente ainsi:
   </details>
 </details>
 
-<details><summary>Etape A</summary>
+<details><summary>Etape C</summary>
   <details><summary>Modifier chaque BP</summary>
-  - Récupèrer l'annuaire complet auprès de la coopérative  
-  - À la réception d'un message, valider sont contenu grâce à la clé publique  
-  - Préparer un nouveau message dans une enveloppe V2  
-  - Signer le contenu de l'enveloppe avant d'envoyer le message
+
+- Récupèrer l'annuaire complet auprès de la coopérative
+- À la réception d'un message, valider sont contenu grâce à la clé publique
+- Préparer un nouveau message dans une enveloppe V2
+- Signer le contenu de l'enveloppe avant d'envoyer le message
+
   </details>
 </details>
 
-<details><summary>Etape A</summary>
+<details><summary>Etape D</summary>
   <details><summary>Modifier SERV-Log</summary>
-  - S'enregistrer auprès de la coopérative
-  - Récupèrer l'annuaire complet auprès de la coopérative  
-  - À chaque réception de messages, vérifier la signature
-    - Tous les log sont enregistrés
-    - Ceux dont la signature n'a pas pu être vérifiée portent la marque "uncertified origin"
+
+- S'enregistrer auprès de la coopérative
+- Récupèrer l'annuaire complet auprès de la coopérative
+- À chaque réception de messages, vérifier la signature
+  - Tous les log sont enregistrés
+  - Ceux dont la signature n'a pas pu être vérifiée portent la marque "uncertified origin"
+
   </details>
 </details>
 
-<details><summary>Etape A</summary>
+<details><summary>Etape E</summary>
   <details><summary>Modifier SERV-Coop</summary>
-  - À la réception d'une commande `register` en provenance d'un acteur encore inconnu, l'enregistrer avec un statut `TBC`
-  - Interface de gestion :
-    - Afficher le statut de chaque acteur `TBC`
-    - Ajouter un bouton `Confirmer` qui valide la présence de l'acteur
-  - Refuser toute commande en provenance d'un acteur non confirmé, à l'exception de la commande `register`
+
+- À la réception d'une commande `register` en provenance d'un acteur encore inconnu, l'enregistrer avec un statut `TBC`
+- Interface de gestion :
+  - Afficher le statut de chaque acteur `TBC`
+  - Ajouter un bouton `Confirmer` qui valide la présence de l'acteur
+- Refuser toute commande en provenance d'un acteur non confirmé, à l'exception de la commande `register`
+
   </details>
 </details>
