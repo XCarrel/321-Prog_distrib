@@ -407,11 +407,11 @@ Actions:
 
 Le plan d'intervention se présente ainsi:
 
-<details><summary>Etape</summary>
-<details><summary>Modifier le protocole</summary>
-- Ajouter un champ à l'enveloppe
-- Incrémenter le numéro de version
-</details>
+<details><summary>Etape A</summary>
+  <details><summary>Modifier le protocole</summary>
+  - Ajouter un champ à l'enveloppe  
+  - Incrémenter le numéro de version  
+  </details>
 </details>
 
 <details><summary>Modifier SERV-Time</summary>
