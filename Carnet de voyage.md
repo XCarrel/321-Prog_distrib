@@ -358,6 +358,22 @@ Il y a peut-être (probablement) d'autres faiblesses, mais nous avons commencé 
 
 Avant cela, nous avons validé nos acquis en effectuant le Checkpoint #5.
 
+| Checkpoint # | 1      | 2      | 3        | 4        | 5      |
+| ------------ | ------ | ------ | -------- | -------- | ------ |
+| **Max pts**  | **28** | **15** | **14**   | **24**   | **24** |
+| Albert       | 23     | 4      | 12       | (absent) | 5      |
+| Damien C     | 14     | 10     | 10       | 13       | 4      |
+| Damien R     | 22     | 12,5   | 10       | 17       | 11     |
+| Erdem        | 17     | 6      | 10       | 9        | 11,5   |
+| Gianmarco    | 19     | 11     | 12       | 18       | 11,5   |
+| Gillian      | 22     | 11     | 8        | 20       | 4      |
+| Kiril        | 25     | 14     | 11       | 19       | 15     |
+| Sacha        | 25     | 11,5   | 9        | 12       | 8      |
+| Snehan       | 22     | 9      | (absent) | 13       | 12,5   |
+| Théophile    | 24     | 7      | 9        | 16       | 8      |
+| Tony         | 25     | 15     | 11       | 20       | 17,5   |
+| Zidane       | 22     | 13,5   | 5        | 11       | 14,5   |
+
 Nous avons passé la [théorie](./supports/securite.md) en revue.
 
 Suite à cette lecture, nous avons mis un mécanisme cryptographique en œuvre sur notre système de communication.
