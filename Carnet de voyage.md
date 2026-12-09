@@ -221,20 +221,20 @@ Nous y avons travaillé jusqu'à la pause.
 
 Ensuite, nous avons fait le Checkpoint #3 (Microservices). Il y avait un petit bug avec une réponse à double dans un QCM, mais cela n'a pas empêché un résultat global positif:
 
-| **Max pts** |  28 |   15 |       14 |
-| ----------- | --: | ---: | -------: |
-| Albert      |  23 |    4 |       12 |
-| Damien C    |  14 |   10 |       10 |
-| Damien R    |  22 | 12,5 |       10 |
-| Erdem       |  17 |    6 |       10 |
-| Gianmarco   |  19 |   11 |       12 |
-| Gillian     |  22 |   11 |        8 |
-| Kiril       |  25 |   14 | (absent) |
-| Sacha       |  25 | 11,5 |        9 |
-| Snehan      |  22 |    9 | (absent) |
-| Théophile   |  24 |    7 |        9 |
-| Tony        |  25 |   15 |       11 |
-| Zidane      |  22 | 13,5 |        5 |
+| **Max pts** |   28 |   15 |       14 |
+| ----------- | ---: | ---: | -------: |
+| Albert      |   23 |    4 |       12 |
+| Damien C    |   14 |   10 |       10 |
+| Damien R    |   22 | 12,5 |       10 |
+| Erdem       |   17 |    6 |       10 |
+| Gianmarco   |   19 |   11 |       12 |
+| Gillian     |   22 |   11 |        8 |
+| Kiril       |   25 |   14 | (absent) |
+| Sacha       |   25 | 11,5 |        9 |
+| Snehan      |   22 |    9 | (absent) |
+| Théophile   |   24 |    7 |        9 |
+| Tony        |   25 |   15 |       11 |
+| Zidane      |   22 | 13,5 |        5 |
 
 Nous avons ensuite discuté de l'[idempotence](./supports/idempotence.md).
 
@@ -287,20 +287,20 @@ Nous avons procédé à un planification d'activité UMDD, chacun a mis une issu
 
 Nous avons fait le checkpoint à 9h20 et nous avons vu le corrigé après la pause.
 
-| **Max pts** |  28 |   15 |       14 |            24 |
-| ----------- | --: | ---: | -------: | ------------: |
-| Albert      |  23 |    4 |       12 |      (absent) |
-| Damien C    |  14 |   10 |       10 |            13 |
-| Damien R    |  22 | 12,5 |       10 |            17 |
-| Erdem       |  17 |    6 |       10 |             9 |
-| Gianmarco   |  19 |   11 |       12 |            10 |
-| Gillian     |  22 |   11 |        8 | (rattrapable) |
-| Kiril       |  25 |   14 | (absent) |            19 |
-| Sacha       |  25 | 11,5 |        9 |            12 |
-| Snehan      |  22 |    9 | (absent) |            13 |
-| Théophile   |  24 |    7 |        9 | (rattrapable) |
-| Tony        |  25 |   15 |       11 |            20 |
-| Zidane      |  22 | 13,5 |        5 |            11 |
+| **Max pts** |   28 |   15 |       14 |            24 |
+| ----------- | ---: | ---: | -------: | ------------: |
+| Albert      |   23 |    4 |       12 |      (absent) |
+| Damien C    |   14 |   10 |       10 |            13 |
+| Damien R    |   22 | 12,5 |       10 |            17 |
+| Erdem       |   17 |    6 |       10 |             9 |
+| Gianmarco   |   19 |   11 |       12 |            10 |
+| Gillian     |   22 |   11 |        8 | (rattrapable) |
+| Kiril       |   25 |   14 | (absent) |            19 |
+| Sacha       |   25 | 11,5 |        9 |            12 |
+| Snehan      |   22 |    9 | (absent) |            13 |
+| Théophile   |   24 |    7 |        9 | (rattrapable) |
+| Tony        |   25 |   15 |       11 |            20 |
+| Zidane      |   22 | 13,5 |        5 |            11 |
 
 Objectifs atteints dans les activités UMDD:
 
@@ -341,42 +341,28 @@ J'ai fait le tour du code pour valider ma capacité à l'exécuter sur mon PC. Q
 
 ### Lundi 7 décembre
 
-Nous allons travailler aujourd'hui la question de la sécurité.
+Nous avons travaillé la question de la sécurité.
 
-Commençons par identifier les menaces.
+Nous avons commencé par identifier les menaces.
 "Dans son état actuel, notre réseau est sûr" est un mensonge surtout parce que:
 
-<details><summary>1</summary>
-Les credentials de collection au broker sont très faibles. Le broker est accessible par Internet, quelqu'un qui le découvre aura vite fait de semer la pagaille dans Dousville (DDOS, déconnexions sauvages,...).
-</details>
-<details><summary>2</summary>
-La connexion entre les clients MQTT et le broker sont en clair
-</details>
-<details><summary>3</summary>
-Il est possible de lire les messages entre le client et le broker et vice versa.
-</details>
-<details><summary>4</summary>
-Je peux facilement usurper l'identité d'un autre participant. 
-</details>
-<details><summary>5</summary>
-Je ne peux pas savoir si le message que je reçois a été modifié en cours de route (intentionnellement ou pas).
-</details>
-<details><summary>6</summary>
-Si quelqu'un affirme ce n'est pas moi qui ai envoyé ça, il est impossible de prouver qu'il ment.
-</details>
-<details><summary>7</summary>
-Je peux rejouer de vieilles commandes, elles seront prise en considération par leur destinataire (même si au final l'effet sera peut-être nul)
-</details>
+1. Les credentials de collection au broker sont très faibles. Le broker est accessible par Internet, quelqu'un qui le découvre aura vite fait de semer la pagaille dans Dousville (DDOS, déconnexions sauvages,...).
+2. La connexion entre les clients MQTT et le broker sont en clair
+3. Il est possible de lire les messages entre le client et le broker et vice versa.
+4. Je peux facilement usurper l'identité d'un autre participant.
+5. Je ne peux pas savoir si le message que je reçois a été modifié en cours de route (intentionnellement ou pas).
+6. Si quelqu'un affirme ce n'est pas moi qui ai envoyé ça, il est impossible de prouver qu'il ment.
+7. Je peux rejouer de vieilles commandes, elles seront prise en considération par leur destinataire (même si au final l'effet sera peut-être nul)
 
-Il y a peut-être (probablement) d'autres faiblesses, mais on va déjà s'occuper de celle-cis.
+Il y a peut-être (probablement) d'autres faiblesses, mais nous avons commencé par nous occuper de celles-ci.
 
-Avant cela, nous allons valider nos acquis en effectuant le Checkpoint #5.
+Avant cela, nous avons validé nos acquis en effectuant le Checkpoint #5.
 
-Nous passerons la [théorie](./supports/securite.md) en revue.
+Nous avons passé la [théorie](./supports/securite.md) en revue.
 
-Suite à cette lecture, nous allons mettre un mécanisme cryptographique en œuvre sur notre système de communication.
+Suite à cette lecture, nous avons mis un mécanisme cryptographique en œuvre sur notre système de communication.
 
-Nous allons le faire ensemble selon la démarche qui sera appliqué pour l'évaluation finale du module.
+Nous l'avons fait ensemble selon la démarche qui sera appliquée pour l'évaluation finale du module.
 
 #### Technical Story
 
@@ -393,51 +379,40 @@ Nous allons le faire ensemble selon la démarche qui sera appliqué pour l'éval
 
 #### Questions:
 
-<details><summary>Pour quelle raison doit-on accepter une exception l'exigence de signature ?</summary>
-Il faut prévoir un mécanisme pour accepter de nouveau acteurs. Cela ne peut pas se faire sans un premier message qui fait la demande d'enregistrement de la clé publique.</details>
+**Pour quelle raison doit-on accepter une exception l'exigence de signature ?**
 
-<details><summary>Quels acteurs vont être affectés (dans leur code) par ce changement ?</summary>
-Tous</details>
+Il faut prévoir un mécanisme pour accepter de nouveau acteurs. Cela ne peut pas se faire sans un premier message qui fait la demande d'enregistrement de la clé publique.
 
-<details><summary>Les schémas json vont-ils être impactés par ce changement et si oui lesquels</summary>
+**Quels acteurs vont être affectés (dans leur code) par ce changement ?**
+
+Tous
+
+**Les schémas json vont-ils être impactés par ce changement et si oui lesquels**
+
 Il n'y a que l'enveloppe qui va devoir transporter la signature. Tous les autres contrats restent inchangés.
-</details>
 
 #### Actions:
 
-Le plan d'intervention se présente ainsi:
+Le plan d'intervention se présentait ainsi:
 
-<details><summary>Etape A</summary>
-  <details><summary>Modifier le protocole</summary>
+**Etape A : Modifier le protocole**
 
 - Ajouter un champ à l'enveloppe
 - Incrémenter le numéro de version
 
-  </details>
-</details>
-
-<details><summary>Etape B</summary>
-  <details><summary>Modifier SERV-Time</summary>
+**Etape B : Modifier SERV-Time**
 
 - S'enregistrer auprès de la coopérative
 - À chaque envoi, publier deux enveloppes : une V1 et une V2 signée
 
-  </details>
-</details>
-
-<details><summary>Etape C</summary>
-  <details><summary>Modifier chaque BP</summary>
+**Etape C : Modifier chaque BP**
 
 - Récupérer l'annuaire complet auprès de la coopérative
 - À la réception d'un message, valider sont contenu grâce à la clé publique
 - Préparer un nouveau message dans une enveloppe V2
 - Signer le contenu de l'enveloppe avant d'envoyer le message
 
-  </details>
-</details>
-
-<details><summary>Etape D</summary>
-  <details><summary>Modifier SERV-Log</summary>
+**Etape D : Modifier SERV-Log**
 
 - S'enregistrer auprès de la coopérative
 - Récupérer l'annuaire complet auprès de la coopérative
@@ -445,11 +420,7 @@ Le plan d'intervention se présente ainsi:
   - Tous les log sont enregistrés
   - Ceux dont la signature n'a pas pu être vérifiée portent la marque "uncertified origin"
 
-    </details>
-  </details>
-
-<details><summary>Etape E</summary>
-  <details><summary>Modifier SERV-Coop</summary>
+**Etape E : Modifier SERV-Coop**
 
 - À la réception d'une commande `register` en provenance d'un acteur encore inconnu, l'enregistrer avec un statut `TBC`
 - Interface de gestion :
@@ -457,9 +428,25 @@ Le plan d'intervention se présente ainsi:
   - Ajouter un bouton `Confirmer` qui valide la présence de l'acteur
 - Refuser toute commande en provenance d'un acteur non confirmé, à l'exception de la commande `register`
 
-  </details>
-</details>
-
 ### Mercredi 9 décembre
 
-Debrief
+DoD UMDD:
+
+- [x] Les services SERV-Time, SERV-Log et SERV-Coop de l'infra métier utilisent des enveloppes au format V2 (signées)
+- [x] Le schema `bp.schema.json` ne contient **plus** la clé publique
+- [x] Les clés publiques des services sont dans le dossier [`pubkeys`](https://github.com/ETML-INF/UMDD/tree/develop/pubkeys) du repo UMDD
+- [ ] La clé publique de signature (RSA) de chaque bp est dans `pubkeys` (branche `develop`). Nomenclature, à respecter: `*.pub.pem`
+- [ ] Les clés publiques de `pubkeys` sont à disposition des services 
+- [ ] Les bp sont visibles dans la coopérative
+- [ ] Les ouvertures fermetures de chaque bp sont loggées
+
+Attention: Les paires de clés utilisées pour la signature ne sont pas les même que celles utilisées pour la connexion ssh (algorithme différent). Il faut générer une nouvelle paire avec  
+```
+# Clé privée RSA 2048 bits (format PKCS#8 PEM)
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out private.pem
+
+# Clé publique extraite de la clé privée
+openssl pkey -in private.pem -pubout -out public.pem
+```
+
+Quand votre bp est visible dans la coopérative -> Bitruisseau
