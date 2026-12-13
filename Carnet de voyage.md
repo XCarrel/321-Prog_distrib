@@ -99,6 +99,8 @@ DoD:
 - [x] Il est privé, accessible par tous les membres de l'équipe
 - [ ] On a défini l'endroit où sont les modèles de référence. (_pas fait_)
 
+## Etape 2
+
 ### Lundi 9 novembre
 
 On visait à:
@@ -160,6 +162,8 @@ DoD:
 - [x] Une source de temps a diffusé l'heure commune
 - [x] Toutes les BP ont affiché l'heure dynamiquement. (sauf Théophile et Tony)
 
+## Etape 3
+
 ### Lundi 16 novembre
 
 Notre objectif global était de mettre en place nos contrats JSON et que chaque BP applique les contrats `time` et `log`.
@@ -199,6 +203,8 @@ DoD pour chacun:
 
 Le project handbook est disponible [ici](https://xcarrel.github.io/Project-Handbook/main/)
 
+## Etape 4
+
 ### Lundi 23 novembre
 
 Notre objectif cette semaine sera de mettre en place de manière propre nos deux premiers microservices (`SERV-Time` et `SERV-Log`):
@@ -221,20 +227,20 @@ Nous y avons travaillé jusqu'à la pause.
 
 Ensuite, nous avons fait le Checkpoint #3 (Microservices). Il y avait un petit bug avec une réponse à double dans un QCM, mais cela n'a pas empêché un résultat global positif:
 
-| **Max pts** |   28 |   15 |       14 |
-| ----------- | ---: | ---: | -------: |
-| Albert      |   23 |    4 |       12 |
-| Damien C    |   14 |   10 |       10 |
-| Damien R    |   22 | 12,5 |       10 |
-| Erdem       |   17 |    6 |       10 |
-| Gianmarco   |   19 |   11 |       12 |
-| Gillian     |   22 |   11 |        8 |
-| Kiril       |   25 |   14 | (absent) |
-| Sacha       |   25 | 11,5 |        9 |
-| Snehan      |   22 |    9 | (absent) |
-| Théophile   |   24 |    7 |        9 |
-| Tony        |   25 |   15 |       11 |
-| Zidane      |   22 | 13,5 |        5 |
+| **Max pts** |  28 |   15 |       14 |
+| ----------- | --: | ---: | -------: |
+| Albert      |  23 |    4 |       12 |
+| Damien C    |  14 |   10 |       10 |
+| Damien R    |  22 | 12,5 |       10 |
+| Erdem       |  17 |    6 |       10 |
+| Gianmarco   |  19 |   11 |       12 |
+| Gillian     |  22 |   11 |        8 |
+| Kiril       |  25 |   14 | (absent) |
+| Sacha       |  25 | 11,5 |        9 |
+| Snehan      |  22 |    9 | (absent) |
+| Théophile   |  24 |    7 |        9 |
+| Tony        |  25 |   15 |       11 |
+| Zidane      |  22 | 13,5 |        5 |
 
 Nous avons ensuite discuté de l'[idempotence](./supports/idempotence.md).
 
@@ -275,6 +281,8 @@ Nous avons validé la DoD.
 Durant le temps de travail projet, j'ai donné un retour direct à tous sauf Damien R, Sacha, Snehan et Zidane.
 (Dim 29.11: j'ai fait un retour écrit dans Marketplace/Github aux 4)
 
+## Etape 5
+
 ### Lundi 30 novembre
 
 > Evaluation: Checkpoint idempotence (et autres questions de récapitulation)
@@ -287,20 +295,20 @@ Nous avons procédé à un planification d'activité UMDD, chacun a mis une issu
 
 Nous avons fait le checkpoint à 9h20 et nous avons vu le corrigé après la pause.
 
-| **Max pts** |   28 |   15 |       14 |            24 |
-| ----------- | ---: | ---: | -------: | ------------: |
-| Albert      |   23 |    4 |       12 |      (absent) |
-| Damien C    |   14 |   10 |       10 |            13 |
-| Damien R    |   22 | 12,5 |       10 |            17 |
-| Erdem       |   17 |    6 |       10 |             9 |
-| Gianmarco   |   19 |   11 |       12 |            10 |
-| Gillian     |   22 |   11 |        8 | (rattrapable) |
-| Kiril       |   25 |   14 | (absent) |            19 |
-| Sacha       |   25 | 11,5 |        9 |            12 |
-| Snehan      |   22 |    9 | (absent) |            13 |
-| Théophile   |   24 |    7 |        9 | (rattrapable) |
-| Tony        |   25 |   15 |       11 |            20 |
-| Zidane      |   22 | 13,5 |        5 |            11 |
+| **Max pts** |  28 |   15 |       14 |            24 |
+| ----------- | --: | ---: | -------: | ------------: |
+| Albert      |  23 |    4 |       12 |      (absent) |
+| Damien C    |  14 |   10 |       10 |            13 |
+| Damien R    |  22 | 12,5 |       10 |            17 |
+| Erdem       |  17 |    6 |       10 |             9 |
+| Gianmarco   |  19 |   11 |       12 |            10 |
+| Gillian     |  22 |   11 |        8 | (rattrapable) |
+| Kiril       |  25 |   14 | (absent) |            19 |
+| Sacha       |  25 | 11,5 |        9 |            12 |
+| Snehan      |  22 |    9 | (absent) |            13 |
+| Théophile   |  24 |    7 |        9 | (rattrapable) |
+| Tony        |  25 |   15 |       11 |            20 |
+| Zidane      |  22 | 13,5 |        5 |            11 |
 
 Objectifs atteints dans les activités UMDD:
 
@@ -338,6 +346,8 @@ J'ai fait le tour de tous les jdt, bilan moyen:
 - Quatre jokers 🔥
 
 J'ai fait le tour du code pour valider ma capacité à l'exécuter sur mon PC. Quelaues problèmes constatés et notifiés individuellement.
+
+## Etape 6
 
 ### Lundi 7 décembre
 
@@ -378,7 +388,12 @@ Nous avons passé la [théorie](./supports/securite.md) en revue.
 
 Suite à cette lecture, nous avons mis un mécanisme cryptographique en œuvre sur notre système de communication.
 
-Nous l'avons fait ensemble selon la démarche qui sera appliquée pour l'évaluation finale du module.
+Nous l'avons fait ensemble selon la démarche qui sera appliquée pour l'évaluation finale du module, au cours de laquelle nous vous fournirons une US et vous devrez démontrer vos connaissances sur quatre niveaux:
+
+1. Répondre aux questions générales
+2. Définir les étapes du plan d'intervention
+3. Détailler ce qui doit être fait à chacune des étapes
+4. Transposer le plan de détail dans le code avec des // TODO
 
 #### Technical Story
 
@@ -395,6 +410,8 @@ Nous l'avons fait ensemble selon la démarche qui sera appliquée pour l'évalua
 
 #### Questions:
 
+_(niveau 1)_
+
 **Pour quelle raison doit-on accepter une exception l'exigence de signature ?**
 
 Il faut prévoir un mécanisme pour accepter de nouveau acteurs. Cela ne peut pas se faire sans un premier message qui fait la demande d'enregistrement de la clé publique.
@@ -410,6 +427,7 @@ Il n'y a que l'enveloppe qui va devoir transporter la signature. Tous les autres
 #### Actions:
 
 Le plan d'intervention se présentait ainsi:
+_(les titres des étapes représentent le niveau 2, leur contenu le niveau 3)_
 
 **Etape A : Modifier le protocole**
 
@@ -451,12 +469,13 @@ DoD UMDD:
 - [x] Les services SERV-Time, SERV-Log et SERV-Coop de l'infra métier utilisent des enveloppes au format V2 (signées)
 - [x] Le schema `bp.schema.json` ne contient **plus** la clé publique
 - [x] Les clés publiques des services sont dans le dossier [`pubkeys`](https://github.com/ETML-INF/UMDD/tree/develop/pubkeys) du repo UMDD
-- [ ] La clé publique de signature (RSA) de chaque bp est dans `pubkeys` (branche `develop`). Nomenclature, à respecter: `*.pub.pem`
-- [ ] Les clés publiques de `pubkeys` sont à disposition des services 
-- [ ] Les bp sont visibles dans la coopérative
-- [ ] Les ouvertures fermetures de chaque bp sont loggées
+- [x] La clé publique de signature (RSA) de chaque bp est dans `pubkeys` (branche `develop`). Nomenclature, à respecter: `*.pub.pem`
+- [x] Les clés publiques de `pubkeys` sont à disposition des services
+- [x] Les bp sont visibles dans la coopérative
+- [x] Les ouvertures fermetures de chaque bp sont loggées
 
-Attention: Les paires de clés utilisées pour la signature ne sont pas les même que celles utilisées pour la connexion ssh (algorithme différent). Il faut générer une nouvelle paire avec  
+Attention: Les paires de clés utilisées pour la signature ne sont pas les même que celles utilisées pour la connexion ssh (algorithme différent). Il faut générer une nouvelle paire avec
+
 ```
 # Clé privée RSA 2048 bits (format PKCS#8 PEM)
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out private.pem
@@ -466,3 +485,26 @@ openssl pkey -in private.pem -pubout -out public.pem
 ```
 
 Quand votre bp est visible dans la coopérative -> Bitruisseau
+
+## Etape 1
+
+### Lundi 14 décembre
+
+La banque et la coopérative sont prêtes à vous payer pour votre production. À vous de jouer:
+
+1. Vous affichez votre solde dans votre interface perso (voir `getBalance` dans le Readme de `SERV-Bank`)
+2. Vous fabriquez des spécialités et vous les envoyez à la coopérative (`delivery`)
+3. Vous vous vous assurez de recevoir une confirmation
+4. Vous vérifiez que vous avez été payé
+
+On discute la théorie [design for failure](./supports/design4failure.md)
+
+Vous implémentez exponential backoff.
+
+J'active le mode dégradé de la coopérative, vous parvenez quand même à soumettre vos spécialités.
+
+On fait le Checkpoint sur la sécurité aprèa la pause,
+
+### Mercredi 16 décembre
+
+Une période de formative.
