@@ -24,7 +24,7 @@ Trois phases : la **détection** (traitée par le [monitoring et le logging](mon
 # Réaction
 
 Il faut agir en fonction de la gravité des conséquences. D'abord **qualifier** l'erreur :
-
+- **criticalité** : quel est l'impact de la panne sur le système ? ("C'est grave docteur ?")
 - **transitoire** : elle peut disparaître spontanément (pic de charge, saturation momentanée, perte de réseau brève, service momentanément indisponible) ;
 - **permanente** : elle exige une intervention humaine (bug, mauvaise configuration, machine arrêtée, donnée invalide).
 
