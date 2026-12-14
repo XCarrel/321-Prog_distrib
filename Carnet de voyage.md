@@ -486,7 +486,7 @@ openssl pkey -in private.pem -pubout -out public.pem
 
 Quand votre bp est visible dans la coopérative -> Bitruisseau
 
-## Etape 1
+## Etape 7
 
 ### Lundi 14 décembre
 
